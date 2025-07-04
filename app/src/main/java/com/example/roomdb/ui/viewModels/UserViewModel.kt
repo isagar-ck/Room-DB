@@ -39,6 +39,13 @@ class UserViewModel @Inject constructor(
             if (isValid(view.context)) {
                 val userData = UserData(userName = userName.value.toString(), email = email.value.toString(), password = password.value.toString())
                 withContext(Dispatchers.IO) {
+                    val isUserExists = userRepository.isUserExists(email.value.toString())
+                    if (isUserExists) {
+                        withContext(Dispatchers.Main) {
+                            view.context.showToast("User Already Register")
+                        }
+                        return@withContext
+                    }
                     val insertUser = userRepository.insertUser(userData)
                     withContext(Dispatchers.Main) {
                         Log.e("TAG", "insert: $insertUser")

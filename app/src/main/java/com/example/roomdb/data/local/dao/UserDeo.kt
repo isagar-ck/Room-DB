@@ -11,6 +11,9 @@ interface UserDeo {
     @Insert
     suspend fun insertUser(vararg users: UserData)
 
+    @Query("SELECT EXISTS(SELECT * FROM userData WHERE email = :email)")
+    suspend fun isUserExists(email: String) : Boolean
+
     @Query("SELECT * FROM userData")
     suspend fun getAllUsers() : List<UserData>
 

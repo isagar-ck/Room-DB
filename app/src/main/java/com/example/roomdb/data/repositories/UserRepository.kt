@@ -8,6 +8,7 @@ class UserRepository @Inject constructor(
     val dao: UserDeo
 ) {
     suspend fun insertUser(user: UserData) = dao.insertUser(user)
+    suspend fun isUserExists(email: String) = dao.isUserExists(email)
     suspend fun getAllUser() = dao.getAllUsers()
     suspend fun delete(user: UserData) = dao.delete(user)
 }
